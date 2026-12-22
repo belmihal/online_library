@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Двадцать тысяч лье под водой</title>
+<rect width="360" height="540" fill="#103555"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Ж. ВЕРН</text>
+<g font-family="Georgia, serif" font-weight="bold"><text textLength="305" lengthAdjust="spacingAndGlyphs" y="93" x="180" font-size="36">Двадцать тысяч</text>
+<text y="140" x="180" font-size="39">лье под водой</text>
+</g>
+<circle cx="180" cy="311" r="120" fill="#277ea4"/><path d="M0 365q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 378q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 391q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 404q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 417q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 430q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 443q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M0 456q45 -22 90 0t90 0t90 0t90 0" stroke="#91e6db" stroke-width="3" fill="none"/><path d="M43 329Q62 273 140 290V250H187V290Q260 288 307 329Q193 397 43 329" fill="#103555"/><circle cx="109" cy="325" r="9" fill="#91e6db"/><circle cx="149" cy="325" r="9" fill="#91e6db"/><circle cx="189" cy="325" r="9" fill="#91e6db"/><circle cx="229" cy="325" r="9" fill="#91e6db"/>
+<rect y="466" width="360" height="74" fill="#103555"/>
+<path d="M32 482H328" stroke="#91e6db" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

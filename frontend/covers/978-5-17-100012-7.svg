@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Поток: Психология оптимального переживания</title>
+<rect width="360" height="540" fill="#16456a"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">М. ЧИКСЕНТМИХАЙИ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="78" x="180" font-size="48">Поток</text>
+<text textLength="305" lengthAdjust="spacingAndGlyphs" y="120" x="180" font-size="22">Психология оптимального</text>
+<text y="147" x="180" font-size="24">переживания</text>
+</g>
+<path d="M15 240C122 65 209 555 345 210" stroke="#317fb6" stroke-width="4" fill="none"/><path d="M15 253C122 83 209 561 345 224" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 266C122 101 209 567 345 238" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 279C122 119 209 573 345 252" stroke="#317fb6" stroke-width="4" fill="none"/><path d="M15 292C122 137 209 579 345 266" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 305C122 155 209 585 345 280" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 318C122 173 209 591 345 294" stroke="#317fb6" stroke-width="4" fill="none"/><path d="M15 331C122 191 209 597 345 308" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 344C122 209 209 603 345 322" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 357C122 227 209 609 345 336" stroke="#317fb6" stroke-width="4" fill="none"/><path d="M15 370C122 245 209 615 345 350" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 383C122 263 209 621 345 364" stroke="#83e1f3" stroke-width="4" fill="none"/><path d="M15 396C122 281 209 627 345 378" stroke="#317fb6" stroke-width="4" fill="none"/><path d="M15 409C122 299 209 633 345 392" stroke="#83e1f3" stroke-width="4" fill="none"/>
+<rect y="466" width="360" height="74" fill="#16456a"/>
+<path d="M32 482H328" stroke="#83e1f3" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Граф Монте-Кристо</title>
+<rect width="360" height="540" fill="#21314e"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">А. ДЮМА</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Граф</text>
+<text textLength="305" lengthAdjust="spacingAndGlyphs" y="140" x="180" font-size="42">Монте-Кристо</text>
+</g>
+<circle cx="180" cy="317" r="110" fill="#f6c680"/><path d="M20 423L69 379L110 369V274H166V316H205V241H245V368L340 442Z" fill="#21314e"/><path d="M0 365q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 378q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 391q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 404q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 417q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 430q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 443q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/><path d="M0 456q45 -22 90 0t90 0t90 0t90 0" stroke="#f6c680" stroke-width="3" fill="none"/>
+<rect y="466" width="360" height="74" fill="#21314e"/>
+<path d="M32 482H328" stroke="#f6c680" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

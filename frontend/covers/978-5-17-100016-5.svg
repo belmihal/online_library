@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Хоббит, или Туда и обратно</title>
+<rect width="360" height="540" fill="#173f34"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Д. ТОЛКИН</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="46">Хоббит, или</text>
+<text y="140" x="180" font-size="36">Туда и обратно</text>
+</g>
+<circle cx="180" cy="313" r="117" fill="#eec078"/><path d="M0 410L121 246L201 333L251 276L360 395V470H0Z" fill="#619872"/><path d="M0 451L176 323L254 388L316 346L360 405V470H0Z" fill="#173f34"/><circle cx="180" cy="401" r="54" fill="none" stroke="#eec078" stroke-width="8"/><circle cx="211" cy="406" r="6" fill="#fff0d6"/>
+<rect y="466" width="360" height="74" fill="#173f34"/>
+<path d="M32 482H328" stroke="#eec078" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

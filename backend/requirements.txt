@@ -1,13 +1,10 @@
-# Основные пакеты Django и Django REST Framework для цифровой библиотеки LitHub
-Django>=5.0,<6.0
+Django>=5.2.19,<5.3
 djangorestframework>=3.15.0
 django-cors-headers>=4.3.0
 django-filter>=24.2
 
-# Автогенерация интерактивной документации OpenAPI 3.0 (Swagger UI)
 drf-spectacular>=0.27.0
 
-# Пакеты для запуска тестов и проверки покрытия кода
 pytest>=8.0.0
 pytest-django>=4.8.0
 coverage>=7.4.0

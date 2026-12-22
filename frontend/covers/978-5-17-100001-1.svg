@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Мастер и Маргарита</title>
+<rect width="360" height="540" fill="#202036"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">М. БУЛГАКОВ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Мастер и</text>
+<text y="140" x="180" font-size="48">Маргарита</text>
+</g>
+<circle cx="177" cy="303" r="107" fill="#f5b048"/><path d="M67 462L90 372Q72 343 82 309L75 244L130 288Q173 274 210 297L268 262L249 335Q259 374 228 391L269 474Z" fill="#202036"/><path d="M100 329Q144 313 151 347Q114 354 100 329M185 347Q199 319 236 338Q222 360 185 347" fill="#f5b048"/><circle cx="132" cy="336" r="6" fill="#202036"/><circle cx="207" cy="342" r="6" fill="#202036"/>
+<rect y="466" width="360" height="74" fill="#202036"/>
+<path d="M32 482H328" stroke="#f5b048" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

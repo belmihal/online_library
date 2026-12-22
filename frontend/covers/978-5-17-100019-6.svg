@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Пикник на обочине</title>
+<rect width="360" height="540" fill="#273e36"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">А. И Б. СТРУГАЦКИЕ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Пикник</text>
+<text y="140" x="180" font-size="48">на обочине</text>
+</g>
+<circle cx="180" cy="311" r="108" fill="#6b9f5c"/><circle cx="180" cy="315" r="120" fill="none" stroke="#e9da79" stroke-width="3"/><path d="M0 328L360 386V460H0Z" fill="#273e36"/><circle cx="180" cy="324" r="49" fill="#e9da79"/><path d="M32 425l54 -34" stroke="#6b9f5c" stroke-width="5" fill="none"/><path d="M122 425l54 -34" stroke="#6b9f5c" stroke-width="5" fill="none"/><path d="M212 425l54 -34" stroke="#6b9f5c" stroke-width="5" fill="none"/><path d="M302 425l54 -34" stroke="#6b9f5c" stroke-width="5" fill="none"/>
+<rect y="466" width="360" height="74" fill="#273e36"/>
+<path d="M32 482H328" stroke="#e9da79" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

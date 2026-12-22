@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Собака Баскервилей</title>
+<rect width="360" height="540" fill="#24273a"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">А. КОНАН ДОЙЛ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Собака</text>
+<text textLength="305" lengthAdjust="spacingAndGlyphs" y="140" x="180" font-size="46">Баскервилей</text>
+</g>
+<circle cx="180" cy="313" r="109" fill="#646688"/><path d="M52 443L92 315L95 222L162 282H204L265 222L268 315L308 443L224 407H136Z" fill="#24273a"/><path d="M111 317L156 337L139 348ZM249 317L204 337L221 348Z" fill="#c6ce7a"/>
+<rect y="466" width="360" height="74" fill="#24273a"/>
+<path d="M32 482H328" stroke="#c6ce7a" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

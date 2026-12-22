@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Гарри Поттер и философский камень</title>
+<rect width="360" height="540" fill="#34204e"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Д. РОУЛИНГ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text textLength="305" lengthAdjust="spacingAndGlyphs" y="78" x="180" font-size="42">Гарри Поттер</text>
+<text textLength="305" lengthAdjust="spacingAndGlyphs" y="118" x="180" font-size="39">и философский</text>
+<text y="158" x="180" font-size="48">камень</text>
+</g>
+<circle cx="180" cy="315" r="99" fill="#aa62b2"/><path d="M45 439L99 397V304L83 312L116 242L147 312L132 305V368H165V271L149 282L181 196L214 282L196 272V331H228V318L216 323L241 265L270 323L254 318V411L315 452Z" fill="#34204e"/><rect x="110" y="326" width="9" height="24" fill="#f6bc61"/><rect x="172" y="337" width="9" height="24" fill="#f6bc61"/><rect x="234" y="348" width="9" height="24" fill="#f6bc61"/>
+<rect y="466" width="360" height="74" fill="#34204e"/>
+<path d="M32 482H328" stroke="#f6bc61" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Основание (Академия)</title>
+<rect width="360" height="540" fill="#152b46"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">А. АЗИМОВ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Основание</text>
+<text y="140" x="180" font-size="48">Академия</text>
+</g>
+<circle cx="180" cy="313" r="99" fill="#8d68d6"/><rect x="65" y="380" width="24" height="74" fill="#152b46"/><rect x="100" y="335" width="24" height="119" fill="#152b46"/><rect x="135" y="290" width="24" height="164" fill="#152b46"/><rect x="170" y="245" width="24" height="209" fill="#152b46"/><rect x="205" y="290" width="24" height="164" fill="#152b46"/><rect x="240" y="335" width="24" height="119" fill="#152b46"/><rect x="275" y="380" width="24" height="74" fill="#152b46"/><path d="M180 199L196 298L273 315L196 331L180 431L164 331L87 315L164 298Z" fill="#dec4ff"/>
+<rect y="466" width="360" height="74" fill="#152b46"/>
+<path d="M32 482H328" stroke="#dec4ff" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

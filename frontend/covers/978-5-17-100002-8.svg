@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Преступление и наказание</title>
+<rect width="360" height="540" fill="#5a1d32"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Ф. ДОСТОЕВСКИЙ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text textLength="305" lengthAdjust="spacingAndGlyphs" y="93" x="180" font-size="42">Преступление</text>
+<text y="140" x="180" font-size="46">и наказание</text>
+</g>
+<circle cx="180" cy="315" r="108" fill="#d05646"/><rect x="61" y="203" width="12" height="233" fill="#5a1d32"/><rect x="90" y="203" width="12" height="233" fill="#5a1d32"/><rect x="119" y="203" width="12" height="233" fill="#5a1d32"/><rect x="148" y="203" width="12" height="233" fill="#5a1d32"/><rect x="177" y="203" width="12" height="233" fill="#5a1d32"/><rect x="206" y="203" width="12" height="233" fill="#5a1d32"/><rect x="235" y="203" width="12" height="233" fill="#5a1d32"/><rect x="264" y="203" width="12" height="233" fill="#5a1d32"/><rect x="293" y="203" width="12" height="233" fill="#5a1d32"/><path d="M165 184L237 184L177 311L213 308L127 466L148 337L119 342Z" fill="#ffc484"/>
+<rect y="466" width="360" height="74" fill="#5a1d32"/>
+<path d="M32 482H328" stroke="#ffc484" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

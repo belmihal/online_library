@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>451 градус по Фаренгейту</title>
+<rect width="360" height="540" fill="#6c2420"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Р. БРЭДБЕРИ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">451 градус</text>
+<text textLength="305" lengthAdjust="spacingAndGlyphs" y="140" x="180" font-size="39">по Фаренгейту</text>
+</g>
+<path d="M180 190Q277 274 236 313L285 277Q335 410 180 448Q52 436 85 290L128 334Q114 265 180 190" fill="#ef553a"/><path d="M180 258Q190 309 236 351Q242 396 181 427Q90 409 180 258" fill="#ffac39"/><path d="M48 397L180 432L312 397V415L180 454L48 415Z" fill="#fff0d6"/>
+<rect y="466" width="360" height="74" fill="#6c2420"/>
+<path d="M32 482H328" stroke="#ffac39" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

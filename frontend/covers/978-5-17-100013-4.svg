@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Маленький принц</title>
+<rect width="360" height="540" fill="#173763"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">А. ДЕ СЕНТ-ЭКЗЮПЕРИ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Маленький</text>
+<text y="140" x="180" font-size="48">принц</text>
+</g>
+<circle cx="180" cy="440" r="121" fill="#4f87bd"/><path d="M176 323Q180 276 163 252H172L185 323Z" fill="#ffd870"/><circle cx="177" cy="248" r="16" fill="#ffd870"/><circle cx="201" cy="229" r="6" fill="#fff0d6"/><circle cx="68" cy="301" r="7" fill="#fff0d6"/><circle cx="273" cy="270" r="5" fill="#ffd870"/><circle cx="180" cy="440" r="133" fill="none" stroke="#ffd870" stroke-width="3"/>
+<rect y="466" width="360" height="74" fill="#173763"/>
+<path d="M32 482H328" stroke="#ffd870" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

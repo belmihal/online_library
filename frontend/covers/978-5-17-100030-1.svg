@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Остров сокровищ</title>
+<rect width="360" height="540" fill="#114d4b"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Р. СТИВЕНСОН</text>
+<g font-family="Georgia, serif" font-weight="bold"><text y="93" x="180" font-size="48">Остров</text>
+<text y="140" x="180" font-size="48">сокровищ</text>
+</g>
+<circle cx="180" cy="315" r="110" fill="none" stroke="#f8ce78" stroke-width="3"/><circle cx="180" cy="315" r="101" fill="none" stroke="#da8151" stroke-width="3"/><g transform="rotate(0.0 180 315)"><path d="M180 188L205 315H180Z" fill="#f8ce78"/><path d="M180 188L155 315H180Z" fill="#da8151"/></g><g transform="rotate(90.0 180 315)"><path d="M180 188L205 315H180Z" fill="#f8ce78"/><path d="M180 188L155 315H180Z" fill="#da8151"/></g><g transform="rotate(180.0 180 315)"><path d="M180 188L205 315H180Z" fill="#f8ce78"/><path d="M180 188L155 315H180Z" fill="#da8151"/></g><g transform="rotate(270.0 180 315)"><path d="M180 188L205 315H180Z" fill="#f8ce78"/><path d="M180 188L155 315H180Z" fill="#da8151"/></g><circle cx="180" cy="315" r="14" fill="#114d4b"/>
+<rect y="466" width="360" height="74" fill="#114d4b"/>
+<path d="M32 482H328" stroke="#f8ce78" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>

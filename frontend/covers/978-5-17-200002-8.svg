@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+<title>Мертвые души</title>
+<rect width="360" height="540" fill="#463429"/>
+<g text-anchor="middle" fill="#fff0d6">
+<text x="180" y="34" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">Н. ГОГОЛЬ</text>
+<g font-family="Georgia, serif" font-weight="bold"><text textLength="305" lengthAdjust="spacingAndGlyphs" y="110" x="180" font-size="42">Мёртвые души</text>
+</g>
+<circle cx="180" cy="298" r="96" fill="#987451"/><circle cx="102" cy="355" r="69" fill="none" stroke="#e4c394" stroke-width="5"/><circle cx="182" cy="355" r="69" fill="none" stroke="#e4c394" stroke-width="5"/><circle cx="262" cy="355" r="69" fill="none" stroke="#e4c394" stroke-width="5"/><path d="M25 390L290 235" stroke="#fff0d6" stroke-width="6" fill="none"/>
+<rect y="466" width="360" height="74" fill="#463429"/>
+<path d="M32 482H328" stroke="#e4c394" stroke-width="2"/>
+<text x="180" y="517" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LITHUB</text>
+</g>
+<rect x="7" width="6" height="540" fill="#000" opacity=".14"/>
+</svg>
