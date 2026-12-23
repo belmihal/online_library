@@ -64,11 +64,12 @@ class BookViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         # Один запрос на книги, ещё по одному на всех их авторов и жанры.
         if self.action == "list":
-            return self.queryset.defer(
-                "sample_text", "publisher", "language", "created_at"
-            ).prefetch_related(
-                Prefetch("authors", queryset=Author.objects.defer("bio", "birth_date")),
-                Prefetch("genres", queryset=Genre.objects.defer("description")),
+            books = self.queryset.defer("sample_text", "publisher", "language", "created_at")
+            authors = Author.objects.defer("bio", "birth_date")
+            genres = Genre.objects.defer("description")
+            return books.prefetch_related(
+                Prefetch("authors", queryset=authors),
+                Prefetch("genres", queryset=genres),
             )
         if self.action == "retrieve":
             return self.queryset.prefetch_related("authors", "genres")

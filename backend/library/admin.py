@@ -45,7 +45,9 @@ class ReviewAdmin(admin.ModelAdmin):
 
     def get_readonly_fields(self, request, obj=None):
         # У опубликованного отзыва нельзя менять книгу и автора.
-        return ("book", "user") if obj else ()
+        if obj:
+            return ("book", "user")
+        return ()
 
 
 @admin.register(ShelfItem)

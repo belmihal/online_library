@@ -73,7 +73,7 @@ def test_login_and_logout(reader):
         data = {"username": login, "password": "Library-42"}
         response = client.post("/api/v1/auth/login/", data, format="json")
         assert response.status_code == 200
-    client.credentials(HTTP_AUTHORIZATION="Bearer " + response.data["token"])
+    client.credentials(HTTP_AUTHORIZATION="Token " + response.data["token"])
     assert client.get("/api/v1/auth/me/").data["id"] == reader.id
     assert client.post("/api/v1/auth/logout/").status_code == 200
     assert client.get("/api/v1/auth/me/").status_code == 401
@@ -122,7 +122,8 @@ def test_search(book):
         assert client.get(url, {"search": word}).data["count"] == 0
     for params in [{"search": "f" * 121}, {"search": "слово " * 11}, {"author": "1.5"}]:
         assert client.get(url, params).status_code == 400
-    query = BookFilter({"search": "O'Reilly"}, queryset=Book.objects.all()).qs.query
+    book_filter = BookFilter({"search": "O'Reilly"}, queryset=Book.objects.all())
+    query = book_filter.qs.query
     sql, values = query.sql_with_params()
     assert "O'Reilly" not in sql
     assert any("O'Reilly" in str(value) for value in values)
@@ -208,6 +209,9 @@ def test_bad_files(admin):
 def test_first_books(db):
     book = Book.objects.get(isbn="978-5-17-100001-1")
     assert book.title == "Мастер и Маргарита"
+    for text in Book.objects.values_list("sample_text", flat=True):
+        # Заголовок и шесть абзацев на три страницы.
+        assert len(text.split("\n\n")) >= 7
     assert book.authors.get().last_name == "Булгаков"
     assert book.genres.get().slug == "classic"
     assert book.reviews.count() == 3

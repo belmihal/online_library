@@ -1,5 +1,5 @@
 // Обмен данными с Django. Все пути ниже отсчитываются от /api/v1/.
-const API_BASE_URL = 'http://127.0.0.1:8000/api/v1';
+const API_BASE_URL = '/api/v1';
 
 function getCurrentUser() {
   if (!localStorage.getItem('token')) return null;
@@ -42,8 +42,11 @@ async function apiFetch(endpoint, options = {}) {
     const field = Object.keys(data)[0];
     const message = data[field];
     if (typeof message === 'string') throw new Error(message);
-    const label = field === 'non_field_errors' ? '' : field + ' — ';
-    throw new Error(label + (message?.[0] || 'Проверьте введённые данные.'));
+    let reason = message?.[0] || 'Проверьте введённые данные.';
+    if (field !== 'non_field_errors') {
+      reason = field + ' — ' + reason;
+    }
+    throw new Error(reason);
   }
   return data;
 }
@@ -77,18 +80,22 @@ function ErrorMessage({ message }) {
 }
 
 function formatBookAuthors(book) {
-  return book.authors.map(author => author.full_name).join(', ') || 'Автор не указан';
+  if (!book.authors.length) return 'Автор не указан';
+  const names = book.authors.map(author => author.full_name);
+  return names.join(', ');
 }
 
 function BookCover({ book }) {
   const [failed, setFailed] = useState(false);
-  const localCover = 'covers/' + encodeURIComponent(book.isbn) + '.svg?v=2';
-  const external = /^https?:\/\//i.test(book.cover_url);
+  let cover = 'covers/' + encodeURIComponent(book.isbn) + '.svg?v=2';
+  if (/^https?:\/\//i.test(book.cover_url)) {
+    cover = book.cover_url;
+  }
   if (failed) {
     return el('div', { className: 'book-cover cover-fallback' }, el('span', null, book.title));
   }
   return el('img', {
-    className: 'book-cover', src: external ? book.cover_url : localCover,
+    className: 'book-cover', src: cover,
     alt: book.title, loading: 'lazy', referrerPolicy: 'no-referrer',
     onError: () => setFailed(true)
   });
@@ -111,12 +118,13 @@ function GenreLinks({ genres }) {
 // В профиле показываем название книги, на странице книги — автора отзыва.
 function ReviewItem({ review, onDelete, showBook = false }) {
   const canDelete = currentUser && (currentUser.id === review.user || currentUser.role === 'admin');
-  const authorOrBook = showBook
-    ? el('a', { href: 'book.html?id=' + review.book }, review.book_title)
-    : el('strong', null, review.username);
+  let heading = el('strong', null, review.username);
+  if (showBook) {
+    heading = el('a', { href: 'book.html?id=' + review.book }, review.book_title);
+  }
   return el('article', { className: 'review-item' },
     el('div', null,
-      authorOrBook,
+      heading,
       el('div', { className: 'book-meta' },
         'Оценка ', review.rating, '/5 · ', new Date(review.created_at).toLocaleDateString('ru-RU')
       ),
@@ -150,11 +158,19 @@ function Header() {
   }, [theme]);
 
   function link(href, text) {
-    const active = currentFile === href;
-    return el('a', { href, className: active ? 'nav-link nav-link-active' : 'nav-link' }, text);
+    let className = 'nav-link';
+    if (currentFile === href) className += ' nav-link-active';
+    return el('a', { href, className }, text);
   }
 
-  const dark = theme === 'dark';
+  let nextTheme = 'dark';
+  let themeIcon = 'moon';
+  let themeLabel = 'Тёмная тема';
+  if (theme === 'dark') {
+    nextTheme = 'light';
+    themeIcon = 'sun';
+    themeLabel = 'Светлая тема';
+  }
   return el('div', { className: 'navbar-inner' },
     el('a', { className: 'navbar-brand', href: 'index.html' },
       el('span', { className: 'brand-lit' }, 'Lit'), el('span', { className: 'brand-hub' }, 'hub')
@@ -167,8 +183,8 @@ function Header() {
       currentUser?.role === 'admin' && link('admin.html', 'Админ-панель'),
       el('button', {
         className: 'btn btn-outline', id: 'theme-toggle-btn',
-        onClick: () => setTheme(dark ? 'light' : 'dark')
-      }, el(Icon, { name: dark ? 'sun' : 'moon' }), dark ? 'Светлая тема' : 'Тёмная тема'),
+        onClick: () => setTheme(nextTheme)
+      }, el(Icon, { name: themeIcon }), themeLabel),
       !currentUser && el('a', { href: 'login.html', className: 'btn btn-outline' }, 'Вход'),
       !currentUser && el('a', { href: 'register.html', className: 'btn btn-primary' }, 'Регистрация'),
       currentUser && el('span', { id: 'username', className: 'badge' }, currentUser.username),
@@ -187,7 +203,7 @@ document.getElementById('app-footer').innerHTML = `
     </ul>
   </div>`;
 
-function showPage(component) {
-  const main = document.querySelector('main');
-  ReactDOM.createRoot(main).render(el(component));
+function showPage(component, selector = 'main') {
+  const root = document.querySelector(selector);
+  ReactDOM.createRoot(root).render(el(component));
 }

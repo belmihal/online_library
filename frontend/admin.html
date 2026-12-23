@@ -13,25 +13,45 @@
     <form class="card" id="add-book">
       <h2 class="section-title">Добавить книгу</h2>
       <div class="admin-grid-2">
-        <label>Название<input class="input" name="title" maxlength="255" required></label>
-        <label>ISBN<input class="input" name="isbn" maxlength="20" required></label>
-        <div><label>Авторы через запятую
-          <input class="input" name="author_names" maxlength="2000" required></label>
+        <label>Название
+          <input class="input" name="title" maxlength="255" required>
+        </label>
+        <label>ISBN
+          <input class="input" name="isbn" maxlength="20" required>
+        </label>
+        <div>
+          <label>Авторы через запятую
+            <input class="input" name="author_names" maxlength="2000" required>
+          </label>
           <select class="select" id="authors" aria-label="Выбрать автора"></select>
         </div>
-        <div><label>Жанры через запятую
-          <input class="input" name="genre_names" maxlength="2000" required></label>
+        <div>
+          <label>Жанры через запятую
+            <input class="input" name="genre_names" maxlength="2000" required>
+          </label>
           <select class="select" id="genres" aria-label="Выбрать жанр"></select>
         </div>
       </div>
       <div class="admin-grid-3">
-        <label>Год издания<input class="input" name="published_year" type="number" min="1" max="9999" required></label>
-        <label>Страниц<input class="input" name="pages" type="number" min="1" max="100000" value="250" required></label>
-        <label>Издательство<input class="input" name="publisher" maxlength="255"></label>
+        <label>Год издания
+          <input class="input" name="published_year" type="number" min="1" max="9999" required>
+        </label>
+        <label>Страниц
+          <input class="input" name="pages" type="number" min="1" max="100000" value="250" required>
+        </label>
+        <label>Издательство
+          <input class="input" name="publisher" maxlength="255">
+        </label>
       </div>
-      <label>Ссылка на обложку<input class="input" type="url" name="cover_url" maxlength="500"></label>
-      <label>Описание<textarea class="textarea" name="description" maxlength="5000"></textarea></label>
-      <label>Фрагмент книги<textarea class="textarea" name="sample_text" maxlength="100000"></textarea></label>
+      <label>Ссылка на обложку
+        <input class="input" type="url" name="cover_url" maxlength="500">
+      </label>
+      <label>Описание
+        <textarea class="textarea" name="description" maxlength="5000"></textarea>
+      </label>
+      <label>Текст для чтения
+        <textarea class="textarea" name="sample_text" maxlength="100000"></textarea>
+      </label>
       <button class="btn btn-primary">Добавить книгу</button>
     </form>
     <form class="card" id="upload">
@@ -47,7 +67,16 @@
       <h2 class="section-title" id="count">Книги в каталоге</h2>
       <div class="table-wrapper">
         <table class="table">
-          <thead><tr><th>Название</th><th>Авторы / ISBN</th><th>Год</th><th>Страниц</th><th>Рейтинг</th><th>Действия</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Название</th>
+              <th>Авторы / ISBN</th>
+              <th>Год</th>
+              <th>Страниц</th>
+              <th>Рейтинг</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
           <tbody id="books"></tbody>
         </table>
       </div>

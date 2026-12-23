@@ -3,7 +3,7 @@ function setupAuthForm() {
   const form = document.querySelector('form');
   const errorBox = document.querySelector('.alert');
   const submitButton = form.querySelector('button');
-  const action = form.id === 'login-form' ? 'login' : 'register';
+  const action = form.dataset.action;
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -27,7 +27,6 @@ function setupAuthForm() {
   });
 }
 
-// Удаление меняет только соответствующий список в профиле.
 // Профиль читателя.
 function ProfileApp() {
   const [user, setUser] = useState(currentUser);
@@ -88,11 +87,13 @@ function ProfileApp() {
   }
 
   if (loading) return el('p', null, 'Загрузка профиля…');
+  let role = 'Читатель';
+  if (user.role === 'admin') role = 'Администратор';
   return el('div', null,
     el('h1', { className: 'page-title' }, 'Моя полка и отзывы'),
     el('div', { className: 'card' },
       el('strong', null, user.username), ' · ', user.email, ' · ',
-      user.role === 'admin' ? 'Администратор' : 'Читатель'
+      role
     ),
     el(ErrorMessage, { message: error }),
     el('section', { className: 'card' },
@@ -120,7 +121,12 @@ function setupAdmin() {
   form.elements.published_year.defaultValue = new Date().getFullYear();
 
   function names(value) {
-    return value.split(',').map(name => name.trim()).filter(Boolean);
+    const result = [];
+    for (const part of value.split(',')) {
+      const name = part.trim();
+      if (name) result.push(name);
+    }
+    return result;
   }
 
   function fillSelect(id, input, items) {
@@ -171,8 +177,10 @@ function setupAdmin() {
     table.replaceChildren();
     books.forEach(addRow);
     document.getElementById('count').textContent = 'Книги в каталоге (' + books.length + ')';
-    fillSelect('authors', form.elements.author_names, await apiFetch('/authors/'));
-    fillSelect('genres', form.elements.genre_names, await apiFetch('/genres/'));
+    const authors = await apiFetch('/authors/');
+    fillSelect('authors', form.elements.author_names, authors);
+    const genres = await apiFetch('/genres/');
+    fillSelect('genres', form.elements.genre_names, genres);
   }
 
   async function submit(event) {
@@ -190,7 +198,9 @@ function setupAdmin() {
         const book = Object.fromEntries(data);
         book.author_names = names(book.author_names);
         book.genre_names = names(book.genre_names);
-        if (!book.author_names.length || !book.genre_names.length) throw new Error('Укажите автора и жанр.');
+        if (!book.author_names.length || !book.genre_names.length) {
+          throw new Error('Укажите автора и жанр.');
+        }
         await apiFetch('/books/', { method: 'POST', body: JSON.stringify(book) });
         text = 'Добавлена книга «' + book.title + '».';
       }
@@ -206,7 +216,9 @@ function setupAdmin() {
 
   form.onsubmit = submit;
   upload.onsubmit = submit;
-  refresh('').catch(err => { message.textContent = err.message; });
+  refresh('').catch(err => {
+    message.textContent = err.message;
+  });
 }
 
 if (currentFile === 'login.html' || currentFile === 'register.html') setupAuthForm();

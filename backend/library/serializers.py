@@ -168,19 +168,23 @@ class NewBookSerializer(BookSerializer):
         genre_names = validated_data.pop("genre_names", [])
         book = super().create(validated_data)
         if author_names:
-            authors = {
-                a.full_name.casefold(): a for a in Author.objects.only("first_name", "last_name")
-            }
+            authors = {}
+            for author in Author.objects.only("first_name", "last_name"):
+                authors[author.full_name.casefold()] = author
             for name in author_names:
                 key = name.casefold()
                 if key not in authors:
                     first, _, last = name.partition(" ")
-                    authors[key] = Author.objects.create(
-                        first_name=first if last else "-", last_name=last or first
-                    )
+                    # Если указано одно слово, считаем его фамилией.
+                    if not last:
+                        last = first
+                        first = "-"
+                    authors[key] = Author.objects.create(first_name=first, last_name=last)
                 book.authors.add(authors[key])
         if genre_names:
-            genres = {g.name.casefold(): g for g in Genre.objects.only("name")}
+            genres = {}
+            for genre in Genre.objects.only("name"):
+                genres[genre.name.casefold()] = genre
             for name in genre_names:
                 key = name.casefold()
                 if key not in genres:
@@ -205,10 +209,16 @@ class BookCardSerializer(serializers.ModelSerializer):
         ]
 
     def get_authors(self, book) -> list[dict]:
-        return [{"id": a.id, "full_name": a.full_name} for a in book.authors.all()]
+        authors = []
+        for author in book.authors.all():
+            authors.append({"id": author.id, "full_name": author.full_name})
+        return authors
 
     def get_genres(self, book) -> list[dict]:
-        return [{"id": g.id, "name": g.name, "slug": g.slug} for g in book.genres.all()]
+        genres = []
+        for genre in book.genres.all():
+            genres.append({"id": genre.id, "name": genre.name, "slug": genre.slug})
+        return genres
 
 
 # Отзывы и полка

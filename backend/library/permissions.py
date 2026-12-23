@@ -1,13 +1,6 @@
-"""Обработка токена и проверка прав пользователя."""
+"""Проверка прав пользователя."""
 
-from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import SAFE_METHODS, BasePermission
-
-
-class BearerAuthentication(TokenAuthentication):
-    """Для клиентов, которые передают тот же токен с префиксом Bearer."""
-
-    keyword = "Bearer"
 
 
 class IsAdminRole(BasePermission):

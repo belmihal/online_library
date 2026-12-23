@@ -1,7 +1,8 @@
 // Карточка и страница чтения открывают одну книгу по параметру id.
 function getBookId() {
   const id = new URLSearchParams(location.search).get('id');
-  return /^[1-9]\d{0,18}$/.test(id) ? id : null;
+  if (/^[1-9]\d{0,18}$/.test(id)) return id;
+  return null;
 }
 
 // Заголовок занимает отдельную строку, например «Глава 1. Встреча».
@@ -70,32 +71,40 @@ function ShelfButton({ bookId }) {
     }
   }
 
+  let label = 'Добавить на мою полку';
+  if (item) label = 'Убрать с полки';
   return el('div', null,
-    el('button', { className: 'btn btn-outline', onClick: toggleShelf, disabled: busy },
-      item ? 'Убрать с полки' : 'Добавить на мою полку'
-    ),
+    el('button', { className: 'btn btn-outline', onClick: toggleShelf, disabled: busy }, label),
     el(ErrorMessage, { message: error })
   );
 }
 
 function BookPreview({ book }) {
   const first = splitChapters(book.sample_text)[0];
-  let preview = first?.paragraphs[0] || first?.title || '';
+  let preview = '';
+  if (first) {
+    preview = first.paragraphs[0] || first.title;
+  }
   if (preview.length > 450) {
-    const space = preview.lastIndexOf(' ', 450);
-    preview = preview.slice(0, space > 0 ? space : 450) + '…';
+    let end = preview.lastIndexOf(' ', 450);
+    if (end <= 0) end = 450;
+    preview = preview.slice(0, end) + '…';
+  }
+  let shelfAction;
+  if (currentUser) {
+    shelfAction = el(ShelfButton, { bookId: book.id });
+  } else {
+    shelfAction = el('a', { href: 'login.html' }, 'Войдите, чтобы сохранить книгу на полке');
   }
 
   return el('section', { className: 'card' },
-    el('h2', { className: 'section-title' }, 'Ознакомительный фрагмент'),
-    el('p', { className: 'book-preview' }, preview || 'Фрагмент пока не добавлен.'),
+    el('h2', { className: 'section-title' }, 'Начало книги'),
+    el('p', { className: 'book-preview' }, preview || 'Текст пока не добавлен.'),
     el('div', { className: 'actions' },
       preview && el('a', { className: 'btn btn-primary', href: 'reader.html?id=' + book.id },
         el(Icon, { name: 'book' }), 'Читать онлайн'
       ),
-      currentUser
-        ? el(ShelfButton, { bookId: book.id })
-        : el('a', { href: 'login.html' }, 'Войдите, чтобы сохранить книгу на полке')
+      shelfAction
     )
   );
 }
@@ -174,26 +183,80 @@ function Reviews({ bookId, reviews, refresh }) {
   );
 }
 
-// Чтение по главам и размер шрифта.
+// Каждая глава начинается с новой страницы. Абзацы при перелистывании не разрываем.
+function splitPages(chapters) {
+  const pages = [];
+  const paragraphsPerPage = 2;
+  for (const chapter of chapters) {
+    const paragraphs = chapter.paragraphs;
+    let start = 0;
+    do {
+      const page = {
+        title: '',
+        paragraphs: paragraphs.slice(start, start + paragraphsPerPage)
+      };
+      if (start === 0) page.title = chapter.title;
+      pages.push(page);
+      start += paragraphsPerPage;
+    } while (start < paragraphs.length);
+  }
+  return pages;
+}
+
 function Reader({ book }) {
   const [size, setSize] = useState(19);
   const chapters = splitChapters(book.sample_text);
+  const pages = splitPages(chapters);
+  const [pageNumber, setPageNumber] = useState(1);
+
   useEffect(() => {
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }, []);
+    function openPage() {
+      const number = Number(location.hash.replace('#page-', ''));
+      if (Number.isInteger(number) && number >= 1 && number <= pages.length) {
+        setPageNumber(number);
+      } else {
+        setPageNumber(1);
+      }
+    }
+    openPage();
+    window.addEventListener('hashchange', openPage);
+    return () => window.removeEventListener('hashchange', openPage);
+  }, [pages.length]);
+
+  useEffect(() => {
+    if (location.hash) document.querySelector('.reader-content')?.scrollIntoView();
+  }, [pageNumber]);
 
   const back = el('a', { className: 'btn btn-outline back-link', href: 'book.html?id=' + book.id },
     '← К описанию книги');
 
   if (!chapters.length) {
-    return el('div', null, back, el('p', { className: 'card' }, 'Фрагмент пока не добавлен.'));
+    return el('div', null, back, el('p', { className: 'card' }, 'Текст пока не добавлен.'));
   }
+
+  const page = pages[pageNumber - 1];
+
+  function turnPage(number) {
+    location.hash = 'page-' + number;
+  }
+
+  const navigation = el('nav', { className: 'pagination', 'aria-label': 'Страницы книги' },
+    el('button', {
+      className: 'btn btn-outline', disabled: pageNumber === 1, onClick: () => turnPage(pageNumber - 1)
+    }, 'Назад'),
+    el('span', { 'aria-live': 'polite' }, pageNumber, ' из ', pages.length),
+    el('button', {
+      className: 'btn btn-primary', disabled: pageNumber === pages.length,
+      onClick: () => turnPage(pageNumber + 1)
+    }, 'Вперёд')
+  );
 
   const contents = el('details', null,
     el('summary', null, 'Оглавление'),
-    chapters.map((chapter, i) =>
-      el('a', { key: i, href: '#chapter-' + i }, chapter.title || 'Начало фрагмента')
-    )
+    pages.map((item, i) => {
+      if (!item.title && i > 0) return null;
+      return el('a', { key: i, href: '#page-' + (i + 1) }, item.title || 'Начало');
+    })
   );
 
   const fontControls = el('div', { className: 'actions' },
@@ -211,19 +274,14 @@ function Reader({ book }) {
   return el('div', null,
     back,
     el('article', { className: 'card' },
-      el('span', { className: 'badge' }, 'Ознакомительный фрагмент'),
       el('h1', { className: 'page-title' }, book.title),
       el('p', { className: 'section-subtitle' }, formatBookAuthors(book)),
       el('div', { className: 'toolbar-row' }, contents, fontControls),
       el('div', { className: 'reader-content', style: { fontSize: size } },
-        chapters.map((chapter, i) =>
-          el('section', { key: i, id: 'chapter-' + i },
-            chapter.title && el('h2', null, chapter.title),
-            chapter.paragraphs.map((text, j) => el('p', { key: j }, text))
-          )
-        )
+        page.title && el('h2', null, page.title),
+        page.paragraphs.map((text, i) => el('p', { key: i }, text))
       ),
-      el('p', { className: 'reader-end' }, 'Конец ознакомительного фрагмента')
+      pages.length > 1 && navigation
     ),
     back
   );
@@ -255,7 +313,9 @@ function BookPage() {
     }
   }
 
-  useEffect(() => { loadBookData(); }, [id]);
+  useEffect(() => {
+    loadBookData();
+  }, [id]);
   if (error) return el(ErrorMessage, { message: error });
   if (!book) return el('p', null, 'Загрузка книги…');
   if (reading) return el(Reader, { book });

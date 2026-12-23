@@ -1,9 +1,13 @@
 // Главная, поиск и подборки используют одну карточку книги.
 function BookCard({ book, viewMode = 'grid', compact = false }) {
   const link = 'book.html?id=' + book.id;
-  const description = book.description.length > 120
-    ? book.description.slice(0, 120) + '…' : book.description;
-  return el('article', { className: viewMode === 'list' ? 'book-card book-card-list' : 'book-card' },
+  let description = book.description;
+  if (description.length > 120) {
+    description = description.slice(0, 120) + '…';
+  }
+  let className = 'book-card';
+  if (viewMode === 'list') className += ' book-card-list';
+  return el('article', { className },
     el('a', { href: link, className: 'book-card-cover-link' }, el(BookCover, { book })),
     el('div', { className: 'book-summary' },
       el('h3', { className: 'book-title' }, el('a', { href: link }, book.title)),
@@ -38,7 +42,9 @@ function BookList({ query = '' }) {
       if (active) setError(err.message);
     });
     // Запоздалый ответ не должен заменять результаты нового поиска.
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [page, query]);
 
   function changeMode(value) {
@@ -49,6 +55,9 @@ function BookList({ query = '' }) {
   if (error) return el(ErrorMessage, { message: error });
   if (!data) return el('p', { role: 'status' }, 'Загрузка книг…');
   if (!data.count) return el('p', { className: 'card' }, 'Книги не найдены. Проверьте запрос и фильтры.');
+
+  let layout = 'books-list';
+  if (mode === 'grid') layout = 'books-grid';
 
   function modeButton(value, text) {
     return el('button', {
@@ -61,7 +70,7 @@ function BookList({ query = '' }) {
       el('h2', { className: 'section-title' }, 'Найдено книг — ', data.count),
       el('div', { className: 'view-toggle' }, modeButton('grid', 'Плитка'), modeButton('list', 'Список'))
     ),
-    el('div', { className: mode === 'grid' ? 'books-grid' : 'books-list' },
+    el('div', { className: layout },
       data.results.map(book => el(BookCard, { key: book.id, book, viewMode: mode }))
     ),
     (data.previous || data.next) && el('div', { className: 'pagination' },
@@ -102,7 +111,6 @@ function Showcase({ title, order, anchor, icon }) {
 
 function CatalogApp() {
   return el('div', null,
-    el('h1', { className: 'page-title' }, 'Каталог книг LitHub'),
     el(Showcase, {
       title: 'Высокие оценки', order: '-avg_rating', anchor: 'bestsellers', icon: 'trophy'
     }),
@@ -154,7 +162,9 @@ function SearchApp() {
       url.delete('search');
       url.set('q', search);
     }
-    history.replaceState(null, '', url.size ? '?' + url : 'search.html');
+    let address = 'search.html';
+    if (url.size) address = '?' + url;
+    history.replaceState(null, '', address);
   }, [query, search]);
 
   function reset() {
@@ -167,9 +177,11 @@ function SearchApp() {
 
   function genreButton(item) {
     const active = genre === item.slug || genre === String(item.id);
+    let nextGenre = item.slug;
+    if (active) nextGenre = '';
     return el('button', {
       key: item.id, className: 'category-card', 'aria-pressed': active,
-      onClick: () => setGenre(active ? '' : item.slug)
+      onClick: () => setGenre(nextGenre)
     }, el(Icon, { name: genreIcons[item.slug] || 'book' }), el('span', null, item.name));
   }
 
@@ -248,7 +260,8 @@ function CollectionsApp() {
 
   const best = books.filter(book => book.avg_rating >= 4.5);
   const short = books.filter(book => book.pages <= 250);
-  const discussed = [...books].sort((a, b) => b.reviews_count - a.reviews_count);
+  const discussed = books.slice();
+  discussed.sort((a, b) => b.reviews_count - a.reviews_count);
   best.sort((a, b) => b.avg_rating - a.avg_rating);
   short.sort((a, b) => a.pages - b.pages);
 
@@ -275,6 +288,15 @@ function CollectionsApp() {
 }
 
 function Collection({ col }) {
+  let content;
+  if (col.books.length === 0) {
+    content = el('p', { className: 'section-subtitle' }, 'В этой подборке пока нет подходящих книг.');
+  } else {
+    const books = col.books.slice(0, 6);
+    content = el('div', { className: 'books-grid' },
+      books.map(book => el(BookCard, { key: book.id, book, compact: true }))
+    );
+  }
   return el('section', { id: col.id, className: 'showcase-section collection-block' },
     el('div', { className: 'section-header-row' },
       el('h2', { className: 'section-title' }, el(Icon, { name: col.icon, size: 18 }), col.title),
@@ -282,14 +304,10 @@ function Collection({ col }) {
         'К поиску', el(Icon, { name: 'arrowRight', size: 15 })
       )
     ),
-    col.books.length === 0
-      ? el('p', { className: 'section-subtitle' }, 'В этой подборке пока нет подходящих книг.')
-      : el('div', { className: 'books-grid' },
-          col.books.slice(0, 6).map(book => el(BookCard, { key: book.id, book, compact: true }))
-        )
+    content
   );
 }
 
-if (currentFile === 'index.html') showPage(CatalogApp);
+if (currentFile === 'index.html') showPage(CatalogApp, '#catalog-root');
 if (currentFile === 'search.html') showPage(SearchApp);
 if (currentFile === 'collections.html') showPage(CollectionsApp);
