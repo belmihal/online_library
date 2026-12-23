@@ -8,7 +8,6 @@ from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
 from rest_framework.test import APIClient
 
-from seed_demo import seed_demo
 from .filters import BookFilter
 from .models import Author, Book, Genre, Review, ShelfItem, User
 from .serializers import BookSerializer
@@ -29,13 +28,13 @@ def test_pages_limit(value):
 def book(db):
     item = Book.objects.create(title="Мастер и Маргарита", isbn="123", sample_text="Глава 1")
     item.authors.create(first_name="Михаил", last_name="Булгаков")
-    item.genres.create(name="Классика", slug="classic")
+    item.genres.create(name="Тестовый жанр", slug="test-genre")
     return item
 
 
 @pytest.fixture
 def reader(db):
-    return User.objects.create_user("reader", "reader@example.org", "Library-42")
+    return User.objects.create_user("test_reader", "reader@example.org", "Library-42")
 
 
 def client_for(user):
@@ -84,15 +83,15 @@ def test_catalog_permissions(admin, reader, book):
     url = "/api/v1/books/"
     data = {
         "title": "f" * 255, "isbn": book.isbn,
-        "author_names": ["Лев Толстой"], "genre_names": ["Проза"],
+        "author_names": ["Антон Чехов"], "genre_names": ["Проза"],
     }
     assert client_for(reader).post(url, data, format="json").status_code == 403
     assert admin.post(url, data, format="json").status_code == 400
-    assert not Author.objects.filter(last_name="Толстой").exists()
+    assert not Author.objects.filter(last_name="Чехов").exists()
     data["isbn"] = "456"
     result = admin.post(url, data, format="json")
     assert result.status_code == 201
-    assert result.data["authors"][0]["full_name"] == "Лев Толстой"
+    assert result.data["authors"][0]["full_name"] == "Антон Чехов"
     assert result.data["genres"][0]["name"] == "Проза"
     detail = f"{url}{result.data['id']}/"
     assert admin.patch(detail, {"title": "f" * 256}, format="json").status_code == 400
@@ -117,7 +116,7 @@ def test_book_relations(book):
 def test_search(book):
     client = APIClient()
     url = "/api/v1/books/"
-    filters = {"search": "мастер булгаков", "genre": "classic", "author": book.authors.first().id}
+    filters = {"search": "мастер булгаков", "genre": "test-genre", "author": book.authors.first().id}
     assert client.get(url, filters).data["count"] == 1
     for word in ["O'Reilly", "100%", "_", ".*", "f" * 120]:
         assert client.get(url, {"search": word}).data["count"] == 0
@@ -167,12 +166,13 @@ def test_review_rating(reader, admin, book):
 
 
 def test_delete_book(admin, reader, book):
+    author_id = book.authors.get().pk
     ShelfItem.objects.create(user=reader, book=book)
     Review.objects.create(user=reader, book=book, rating=4)
     assert admin.delete(f"/api/v1/books/{book.id}/").status_code == 204
-    assert not ShelfItem.objects.exists()
-    assert not Review.objects.exists()
-    assert Author.objects.count() == 1
+    assert not ShelfItem.objects.filter(book_id=book.id).exists()
+    assert not Review.objects.filter(book_id=book.id).exists()
+    assert Author.objects.filter(pk=author_id).exists()
 
 
 @pytest.mark.parametrize("value", ["fff", -1, 2**70, None, [], {}, 1.5])
@@ -199,20 +199,32 @@ def test_import(admin, reader, book):
 
 
 def test_bad_files(admin):
+    count = Book.objects.count()
     for data in [b"bad", b"\xff", b'title,isbn\nok,25\n"unfinished', b"f" * 2100000]:
         assert upload(admin, data).status_code == 400
-    assert Book.objects.count() == 0
+    assert Book.objects.count() == count
 
 
-def test_catalog_queries(db):
-    seed_demo()
-    seed_demo()
-    assert Book.objects.count() == 32
-    assert Review.objects.count() == 75
+def test_first_books(db):
+    book = Book.objects.get(isbn="978-5-17-100001-1")
+    assert book.title == "Мастер и Маргарита"
+    assert book.authors.get().last_name == "Булгаков"
+    assert book.genres.get().slug == "classic"
+    assert book.reviews.count() == 3
+    assert book.avg_rating == 5
+
+
+def test_catalog_queries(book):
+    author = book.authors.get()
+    genre = book.genres.get()
+    for i in range(1, 32):
+        item = Book.objects.create(title=f"Книга {i}", isbn=f"test-{i}", sample_text="Глава 1")
+        item.authors.add(author)
+        item.genres.add(genre)
     client = APIClient()
     for size in [1, 12, 32]:
         with CaptureQueriesContext(connection) as queries:
-            response = client.get("/api/v1/books/", {"page_size": size})
+            response = client.get("/api/v1/books/", {"page_size": size, "genre": genre.id})
         cards = response.data["results"]
         assert len(cards) == size
         assert "sample_text" not in cards[0]

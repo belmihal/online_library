@@ -9,10 +9,12 @@ python -m pip install -r backend/requirements.txt
 python backend/manage.py migrate
 ```
 
-Для пустой базы есть демонстрационный каталог из 32 книг.
+В пустой базе после миграций 8 книг. Регистрация читателя на сайте.
+
+Создание администратора при необходимости
 
 ```sh
-python backend/seed_demo.py
+python backend/manage.py createsuperuser
 ```
 
 ## Запуск
