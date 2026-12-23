@@ -2,6 +2,7 @@
 
 import csv
 import io
+from urllib.parse import urlsplit
 
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
@@ -30,12 +31,14 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = User
         fields = ["username", "email", "password", "password_confirm"]
 
-    def validate_email(self, value):
+    @staticmethod
+    def validate_email(value):
         if User.objects.filter(email__iexact=value).exists():
             raise ValidationError("Эта почта уже зарегистрирована.")
         return value.lower()
 
-    def validate_username(self, value):
+    @staticmethod
+    def validate_username(value):
         if value != User.normalize_username(value):
             raise ValidationError("Используйте обычные буквы и цифры в логине.")
         if "@" in value:
@@ -143,8 +146,9 @@ class BookSerializer(serializers.ModelSerializer):
             "sample_text": {"max_length": 100000},
         }
 
-    def validate_cover_url(self, url):
-        if url and not url.startswith(("https://", "http://")):
+    @staticmethod
+    def validate_cover_url(url):
+        if url and urlsplit(url).scheme not in ("https", "http"):
             raise ValidationError("Укажите ссылку HTTP или HTTPS.")
         return url
 
@@ -208,13 +212,15 @@ class BookCardSerializer(serializers.ModelSerializer):
             "avg_rating", "reviews_count", "authors", "genres"
         ]
 
-    def get_authors(self, book) -> list[dict]:
+    @staticmethod
+    def get_authors(book) -> list[dict]:
         authors = []
         for author in book.authors.all():
             authors.append({"id": author.id, "full_name": author.full_name})
         return authors
 
-    def get_genres(self, book) -> list[dict]:
+    @staticmethod
+    def get_genres(book) -> list[dict]:
         genres = []
         for genre in book.genres.all():
             genres.append({"id": genre.id, "name": genre.name, "slug": genre.slug})
@@ -257,7 +263,8 @@ class ShelfItemSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["user"]
 
-    def get_book_authors(self, obj) -> list[str]:
+    @staticmethod
+    def get_book_authors(obj) -> list[str]:
         return [author.full_name for author in obj.book.authors.all()]
 
 
@@ -265,7 +272,8 @@ class ShelfItemSerializer(serializers.ModelSerializer):
 class ImportSerializer(serializers.Serializer):
     file = serializers.FileField(max_length=255)
 
-    def validate_file(self, file):
+    @staticmethod
+    def validate_file(file):
         if file.size > 2 * 1024 * 1024:
             raise ValidationError("Размер файла превышает 2 МБ.")
         return file

@@ -69,7 +69,9 @@ class Genre(models.Model):
     def save(self, *args, **kwargs):
         # Если адрес занят, добавляем номер к названию жанра.
         if not self.slug:
-            base_slug = slugify(self.name, allow_unicode=True) or "genre"
+            base_slug = str(slugify(self.name, allow_unicode=True))
+            if not base_slug:
+                base_slug = "genre"
             slug_candidate = base_slug
             counter = 1
             while Genre.objects.filter(slug=slug_candidate).exclude(pk=self.pk).exists():

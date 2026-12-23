@@ -104,7 +104,8 @@ class BookViewSet(viewsets.ModelViewSet):
         permission_classes=[IsAuthenticatedOrReadOnly],
         filter_backends=[],
     )
-    def book_reviews(self, request, pk=None):
+    def book_reviews(self, request, **_kwargs):
+        # get_object() сам берёт номер книги из маршрута.
         book = self.get_object()
         if request.method == "POST":
             return add_review(request, book)

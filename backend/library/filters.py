@@ -1,4 +1,4 @@
-"""Фильтры каталога и регистронезависимый поиск по русскому тексту."""
+"""Фильтры каталога, отзывов и книжной полки."""
 
 import re
 
@@ -21,18 +21,20 @@ class BookFilter(django_filters.FilterSet):
         model = Book
         fields = ["genre", "author", "published_year", "search"]
 
-    def filter_by_genre(self, queryset, name, value):
+    @staticmethod
+    def filter_by_genre(queryset, _name, value):
         if value.isdecimal():
             return queryset.filter(genres__id=int(value))
         return queryset.filter(genres__slug__iexact=value)
 
-    def search_books(self, queryset, name, value):
-        # В SQLite обычный LIKE не различает регистр только для латиницы.
-        # Экранируем каждое слово, чтобы спецсимволы искались буквально.
+    @staticmethod
+    def search_books(queryset, _name, value):
+        # Для кириллицы используем поиск без учёта регистра через iregex.
         words = value.split()
         if len(words) > 10:
             raise ValidationError({"search": "Введите не больше 10 слов."})
         for word in words:
+            # Точки, скобки и другие знаки ищем как обычный текст.
             text = re.escape(word)
             queryset = queryset.filter(
                 Q(title__iregex=text)

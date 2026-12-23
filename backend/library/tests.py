@@ -12,6 +12,9 @@ from .filters import BookFilter
 from .models import Author, Book, Genre, Review, ShelfItem, User
 from .serializers import BookSerializer
 
+# Разрешаем тестам и фикстурам работать с отдельной базой Django.
+pytestmark = pytest.mark.django_db
+
 
 def test_author_name():
     assert Author(first_name="Лев", last_name="Толстой").full_name == "Лев Толстой"
@@ -25,7 +28,7 @@ def test_pages_limit(value):
 
 
 @pytest.fixture
-def book(db):
+def book():
     item = Book.objects.create(title="Мастер и Маргарита", isbn="123", sample_text="Глава 1")
     item.authors.create(first_name="Михаил", last_name="Булгаков")
     item.genres.create(name="Тестовый жанр", slug="test-genre")
@@ -33,7 +36,7 @@ def book(db):
 
 
 @pytest.fixture
-def reader(db):
+def reader():
     return User.objects.create_user("test_reader", "reader@example.org", "Library-42")
 
 
@@ -45,11 +48,12 @@ def client_for(user):
 
 
 @pytest.fixture
-def admin(db):
-    return client_for(User.objects.create_superuser("admin", "admin@example.org", "Library-42"))
+def admin():
+    user = User.objects.create_superuser("admin", "admin@example.org", "Library-42")
+    return client_for(user)
 
 
-def test_registration(db):
+def test_registration():
     client = APIClient()
     url = "/api/v1/auth/register/"
     data = {
@@ -206,7 +210,7 @@ def test_bad_files(admin):
     assert Book.objects.count() == count
 
 
-def test_first_books(db):
+def test_first_books():
     book = Book.objects.get(isbn="978-5-17-100001-1")
     assert book.title == "Мастер и Маргарита"
     for text in Book.objects.values_list("sample_text", flat=True):
