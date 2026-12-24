@@ -88,7 +88,7 @@ class Book(models.Model):
     title = models.CharField("Название", max_length=255)
     isbn = models.CharField("ISBN", max_length=20, unique=True)
     description = models.TextField("Описание", blank=True, default="")
-    sample_text = models.TextField("Ознакомительный фрагмент", blank=True, default="")
+    sample_text = models.TextField("Текст для чтения", blank=True, default="")
     published_year = models.PositiveIntegerField("Год издания", default=2024)
     publisher = models.CharField("Издательство", max_length=255, blank=True, default="")
     pages = models.PositiveIntegerField("Страниц", default=100)
@@ -139,6 +139,12 @@ class Review(models.Model):
     class Meta:
         db_table = "reviews_review"
         unique_together = [("user", "book")]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(rating__range=(1, 5)),
+                name="review_rating_1_to_5",
+            )
+        ]
         ordering = ["-created_at"]
         indexes = [models.Index(fields=["book", "-created_at"], name="review_book_date_idx")]
         verbose_name_plural = "Отзывы"

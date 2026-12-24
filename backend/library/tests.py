@@ -2,7 +2,7 @@
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.db import connection
+from django.db import IntegrityError, connection, transaction
 from django.test.utils import CaptureQueriesContext
 from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
@@ -210,7 +210,18 @@ def test_bad_files(admin):
     assert Book.objects.count() == count
 
 
-def test_first_books():
+@pytest.mark.parametrize("rating", [0, 6])
+def test_rating_constraint(book, reader, rating):
+    with pytest.raises(IntegrityError), transaction.atomic():
+        Review.objects.create(book=book, user=reader, rating=rating)
+
+
+def test_catalog_data():
+    assert Book.objects.count() == 32
+    assert Author.objects.count() == 28
+    assert Genre.objects.count() == 8
+    assert Review.objects.count() == 75
+    assert ShelfItem.objects.count() == 3
     book = Book.objects.get(isbn="978-5-17-100001-1")
     assert book.title == "Мастер и Маргарита"
     for text in Book.objects.values_list("sample_text", flat=True):
