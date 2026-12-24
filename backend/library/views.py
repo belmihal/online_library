@@ -140,7 +140,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
     filterset_class = ReviewFilter
 
     def get_queryset(self):
-        if self.request.query_params.get("mine", "").lower() in ("true", "1", "yes"):
+        if self.request.GET.get("mine", "").lower() in ("true", "1", "yes"):
             if not self.request.user.is_authenticated:
                 raise NotAuthenticated()
             return self.queryset.filter(user=self.request.user)

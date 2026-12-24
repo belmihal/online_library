@@ -56,6 +56,7 @@ function BookList({ query = '' }) {
   if (!data) return el('p', { role: 'status' }, 'Загрузка книг…');
   if (!data.count) return el('p', { className: 'card' }, 'Книги не найдены. Проверьте запрос и фильтры.');
 
+  const hasPrevious = page > 1;
   let layout = 'books-list';
   if (mode === 'grid') layout = 'books-grid';
 
@@ -73,9 +74,9 @@ function BookList({ query = '' }) {
     el('div', { className: layout },
       data.results.map(book => el(BookCard, { key: book.id, book, viewMode: mode }))
     ),
-    (data.previous || data.next) && el('div', { className: 'pagination' },
+    (hasPrevious || data.next) && el('div', { className: 'pagination' },
       el('button', {
-        className: 'btn btn-outline', disabled: !data.previous, onClick: () => setPage(page - 1)
+        className: 'btn btn-outline', disabled: !hasPrevious, onClick: () => setPage(page - 1)
       }, 'Назад'),
       el('span', null, 'Страница ', page),
       el('button', {

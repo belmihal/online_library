@@ -314,7 +314,7 @@ function BookPage() {
   }
 
   useEffect(() => {
-    loadBookData();
+    void loadBookData();
   }, [id]);
   if (error) return el(ErrorMessage, { message: error });
   if (!book) return el('p', null, 'Загрузка книги…');

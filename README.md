@@ -4,7 +4,7 @@ Python 3.13, Django, SQLite. Рабочая папка: `online_library`.
 
 ## Первый запуск
 
-```sh
+```bash
 python -m pip install -r backend/requirements.txt
 python backend/manage.py migrate
 ```
@@ -13,13 +13,13 @@ python backend/manage.py migrate
 
 Создание администратора при необходимости
 
-```sh
+```bash
 python backend/manage.py createsuperuser
 ```
 
 ## Запуск
 
-```sh
+```bash
 python backend/manage.py runserver
 ```
 
@@ -29,13 +29,13 @@ python backend/manage.py runserver
 
 ## Тесты
 
-```sh
+```bash
 python -m pytest
 ```
 
 ### Покрытие тестами
 
-```sh
+```bash
 cd backend
 python -m coverage run -m pytest
 python -m coverage report

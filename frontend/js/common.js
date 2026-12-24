@@ -1,3 +1,4 @@
+/* global React, ReactDOM */
 // Обмен данными с Django. Все пути ниже отсчитываются от /api/v1/.
 const API_BASE_URL = '/api/v1';
 
@@ -97,7 +98,7 @@ function BookCover({ book }) {
   return el('img', {
     className: 'book-cover', src: cover,
     alt: book.title, loading: 'lazy', referrerPolicy: 'no-referrer',
-    onError: () => setFailed(true)
+    'onError': () => setFailed(true)
   });
 }
 
@@ -193,7 +194,7 @@ function Header() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('app-header')).render(el(Header));
+showPage(Header, '#app-header');
 document.getElementById('app-footer').innerHTML = `
   <div class="site-footer-inner">
     <h3 class="footer-title">Контакты администраторов</h3>
@@ -204,6 +205,8 @@ document.getElementById('app-footer').innerHTML = `
   </div>`;
 
 function showPage(component, selector = 'main') {
-  const root = document.querySelector(selector);
-  ReactDOM.createRoot(root).render(el(component));
+  const container = document.querySelector(selector);
+  /** @type {{render: Function}} */
+  const root = ReactDOM.createRoot(container);
+  root.render(el(component));
 }
